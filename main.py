@@ -12,6 +12,14 @@ TIP = (
 )
 
 
+def checked(tip):
+    """Gate guard: one sentence, at most 25 words, 1-160 characters."""
+    assert 1 <= len(tip) <= 160, len(tip)
+    assert len(tip.split()) <= 25, len(tip.split())
+    assert tip.strip(), "tip must not be only whitespace"
+    return tip
+
+
 def output_dir():
     env = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env:
@@ -27,7 +35,7 @@ def main():
         os.makedirs(directory, exist_ok=True)
         path = os.path.join(directory, "entry.txt")
         with open(path, "w", encoding="utf-8") as handle:
-            handle.write(TIP)
+            handle.write(checked(TIP))
     except Exception:
         # Never fail the run: try a local fallback, then give up quietly.
         try:
